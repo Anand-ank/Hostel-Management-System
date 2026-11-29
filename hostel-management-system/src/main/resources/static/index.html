@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelHub | Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">H</span><div><strong>HostelHub</strong><small>Management Portal</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-target="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-target="students"><span>♙</span> Students</button>
+      <button class="nav-item" data-target="reports"><span>▤</span> Reports</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>API connection</strong><small id="connectionText">Checking server…</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">HOSTEL ADMINISTRATION</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="primary-btn" id="topAddBtn">＋ Add student</button></div>
+      </header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="welcome-row"><div><h2>Welcome back, Admin</h2><p>Here’s what’s happening at your hostel today.</p></div><button class="outline-btn" id="refreshBtn">↻ Refresh data</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">♙</div><p>Total students</p><strong id="totalStudents">0</strong><small>Registered residents</small></article>
+          <article class="stat-card"><div class="stat-icon violet">₹</div><p>Total fees</p><strong id="totalFeesSummary">₹0</strong><small>Expected collection</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><p>Fees collected</p><strong id="feesPaidSummary">₹0</strong><small>Payments received</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><p>Pending fees</p><strong id="pendingFees">₹0</strong><small>Outstanding amount</small></article>
+        </div>
+        <div class="content-card">
+          <div class="card-heading"><div><h3>Recent students</h3><p>Latest student records from your database</p></div><button class="text-btn" data-go="students">View all students →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROOM</th><th>ADMISSION DATE</th><th>TOTAL FEES</th><th>PENDING</th></tr></thead><tbody id="recentTable"><tr><td colspan="5" class="empty-cell">Loading student records…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="students" class="page">
+        <div class="section-toolbar"><div><h2>Student management</h2><p>Add, view, update or remove hostel student records.</p></div><button class="primary-btn" id="addStudentBtn">＋ Add student</button></div>
+        <div class="content-card">
+          <div class="table-toolbar"><div class="search-box">⌕ <input id="searchInput" placeholder="Search name, room or student ID"></div><button class="outline-btn" id="studentsRefresh">↻ Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>STUDENT</th><th>ROOM</th><th>ADMISSION</th><th>TOTAL FEES</th><th>PAID</th><th>PENDING</th><th>ACTIONS</th></tr></thead><tbody id="studentsTable"><tr><td colspan="8" class="empty-cell">Loading…</td></tr></tbody></table></div>
+        </div>
+        <div class="content-card form-card" id="studentFormCard">
+          <div class="card-heading"><div><h3 id="formHeading">Add new student</h3><p>Enter the student's details below.</p></div><button class="icon-btn" id="clearFormBtn" title="Clear form">✕</button></div>
+          <form id="studentForm">
+            <input type="hidden" id="studentId">
+            <label>Student name<input id="studentName" required placeholder="e.g. Ravi Kumar"></label>
+            <label>Room number<input id="roomNumber" required placeholder="e.g. A-101"></label>
+            <label>Admission date<input id="admissionDate" type="date" required></label>
+            <label>Total fees (₹)<input id="totalFees" type="number" min="0" step="0.01" required placeholder="50000"></label>
+            <label>Fees paid (₹)<input id="feesPaid" type="number" min="0" step="0.01" required placeholder="20000"></label>
+            <div class="form-actions"><button type="button" class="outline-btn" id="cancelEditBtn">Clear</button><button class="primary-btn" type="submit" id="saveStudentBtn">Save student</button></div>
+          </form>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="section-toolbar"><div><h2>Reports & insights</h2><p>View fee, room and admission reports from your API.</p></div><button class="outline-btn" id="reportsRefresh">↻ Refresh reports</button></div>
+        <div class="report-grid">
+          <article class="content-card report-card"><div class="report-icon orange">₹</div><h3>Pending fees report</h3><p>Students with outstanding fee balances.</p><button class="primary-btn" data-report="pending">View pending fees</button><div class="report-result" id="pendingResult">Run this report to view results.</div></article>
+          <article class="content-card report-card"><div class="report-icon blue">▦</div><h3>Room report</h3><p>Find students assigned to a particular room.</p><div class="inline-field"><input id="reportRoom" value="A-101" placeholder="Room number"><button class="primary-btn" data-report="room">Run report</button></div><div class="report-result" id="roomResult">Enter a room number and run the report.</div></article>
+          <article class="content-card report-card"><div class="report-icon violet">▤</div><h3>Admission date report</h3><p>Filter students by admission date range.</p><div class="date-fields"><label>From<input type="date" id="reportStart" value="2025-01-01"></label><label>To<input type="date" id="reportEnd" value="2026-12-31"></label></div><button class="primary-btn" data-report="admissions">Run report</button><div class="report-result" id="admissionsResult">Choose dates and run the report.</div></article>
+        </div>
+      </section>
+      <footer>HostelHub <span>•</span> Connected to your Spring Boot REST API</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
