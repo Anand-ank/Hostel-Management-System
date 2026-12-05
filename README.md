@@ -175,7 +175,8 @@ Note: Confirm the exact endpoint paths and HTTP status codes against your Spring
 <img width="1913" height="1027" alt="image 7" src="https://github.com/user-attachments/assets/58e21be8-6aec-41be-842e-dd9c2f8ef7bd" />
 
 5. **Delete Confirmation Popup**
-<img width="946" height="1027" alt="image 8" src="https://github.com/user-attachments/assets/e7084e3c-5ea5-42f5-9fd8-3e46ec16a792" />
+<img width="1902" height="1001" alt="image7" src="https://github.com/user-attachments/assets/6670b179-0317-4740-ae50-db4edbd7f1f3" />
+
 
 6. **Search Students Page**
   <img width="1510" height="790" alt="image 5" src="https://github.com/user-attachments/assets/66709e51-5d9f-4434-a77b-67710421adab" />
