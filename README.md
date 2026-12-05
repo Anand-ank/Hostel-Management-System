@@ -157,7 +157,7 @@ Note: Confirm the exact endpoint paths and HTTP status codes against your Spring
 
 **Deployed Application: https://hostel-management-system-v9zs.onrender.com
 
-**GitHub Repository:
+**GitHub Repository: https://github.com/Anand-ank/Hostel-Management-System
 
 ## 9. Screenshots
 
